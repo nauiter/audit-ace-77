@@ -200,19 +200,9 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
             origin: { y: 0.7 },
           });
         }, i * 400);
-      fresh.forEach((a, i) => {
-        const def = ACHIEVEMENTS[a.id];
-        setTimeout(() => {
-          toast.success(`🏆 ${def.title}`, {
-            description: `${def.description} · +${def.xp} XP`,
-          });
-          confetti({
-            particleCount: 80,
-            spread: 70,
-            origin: { y: 0.7 },
-          });
-        }, i * 400);
       });
+    } else {
+      scheduleSave(state);
     }
   }, [state]);
 
