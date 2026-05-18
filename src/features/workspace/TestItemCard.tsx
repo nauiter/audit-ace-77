@@ -19,6 +19,7 @@ const STATUSES: { value: "pass" | "fail" | "na"; label: string; cls: string }[] 
 export function TestItemCard({ project, item }: Props) {
   const { dispatch } = useAppState();
   const fileRef = useRef<HTMLInputElement>(null);
+  const noteId = `note-${project.id}-${item.id}`;
   const status = project.results[item.id];
   const note = project.notes[item.id] ?? "";
   const image = project.images[item.id];
