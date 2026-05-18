@@ -6,7 +6,7 @@ export const defaultState: AppState = {
   projects: [],
   achievements: [],
   xp: 0,
-  theme: "dark",
+  theme: "light",
 };
 
 export function loadState(): AppState {
