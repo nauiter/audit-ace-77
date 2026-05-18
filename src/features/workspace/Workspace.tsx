@@ -91,7 +91,7 @@ export function Workspace({ project }: { project: Project }) {
         <div className="flex items-center gap-3 min-w-0">
           <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
             <SheetTrigger asChild>
-              <Button variant="outline" size="icon" className="rounded-xl lg:hidden">
+              <Button variant="outline" size="icon" className="rounded-xl lg:hidden" aria-label="Abrir menu de workstreams">
                 <Menu className="w-4 h-4" />
               </Button>
             </SheetTrigger>
@@ -107,6 +107,8 @@ export function Workspace({ project }: { project: Project }) {
             </SheetContent>
           </Sheet>
           <button
+            type="button"
+            aria-label="Voltar ao hub de projetos"
             onClick={() => navigate({ to: "/" })}
             className="p-2.5 rounded-xl bg-muted hover:bg-accent transition-all"
             title="Hub"
@@ -118,7 +120,7 @@ export function Workspace({ project }: { project: Project }) {
               Hub →
             </Link>
             <h1 className="text-base md:text-lg font-black leading-tight uppercase tracking-tighter truncate italic">
-              {project.nome}
+              <span className="sr-only">QA Workspace — </span>{project.nome}
             </h1>
           </div>
         </div>
