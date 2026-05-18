@@ -4,9 +4,23 @@ import { Workspace } from "@/features/workspace/Workspace";
 import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/projects/$projectId")({
-  head: ({ params }) => ({
-    meta: [{ title: `QA Workspace · ${params.projectId}` }],
-  }),
+  head: ({ params }) => {
+    const title = `QA Workspace · ${params.projectId} — QA Master`;
+    const description = `Execute and track the QA audit checklist for project ${params.projectId} with notes, evidence and markdown reports.`;
+    const url = `https://audit-ace-77.lovable.app/projects/${params.projectId}`;
+    return {
+      meta: [
+        { title },
+        { name: "description", content: description },
+        { property: "og:title", content: title },
+        { property: "og:description", content: description },
+        { property: "og:url", content: url },
+        { property: "og:type", content: "article" },
+        { name: "robots", content: "noindex" },
+      ],
+      links: [{ rel: "canonical", href: url }],
+    };
+  },
   component: WorkspacePage,
 });
 
