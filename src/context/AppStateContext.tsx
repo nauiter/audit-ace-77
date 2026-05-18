@@ -112,10 +112,33 @@ interface Ctx {
 
 const AppStateContext = createContext<Ctx | null>(null);
 
+const SAVE_DEBOUNCE_MS = 500;
+
 export function AppStateProvider({ children }: { children: ReactNode }) {
   const [state, dispatch] = useReducer(reducer, defaultState);
   const hydrated = useRef(false);
   const prevProjects = useRef<Project[]>([]);
+  const saveTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const pendingState = useRef<AppState | null>(null);
+
+  const scheduleSave = (next: AppState) => {
+    pendingState.current = next;
+    if (saveTimer.current) clearTimeout(saveTimer.current);
+    saveTimer.current = setTimeout(() => {
+      if (pendingState.current) saveState(pendingState.current);
+      pendingState.current = null;
+      saveTimer.current = null;
+    }, SAVE_DEBOUNCE_MS);
+  };
+
+  const flushSave = (next: AppState) => {
+    if (saveTimer.current) {
+      clearTimeout(saveTimer.current);
+      saveTimer.current = null;
+    }
+    pendingState.current = null;
+    saveState(next);
+  };
 
   // hydrate from localStorage
   useEffect(() => {
@@ -123,16 +146,31 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
     dispatch({ type: "HYDRATE", state: loaded });
     prevProjects.current = loaded.projects;
     hydrated.current = true;
-    // apply theme
     if (typeof document !== "undefined") {
       document.documentElement.classList.toggle("dark", loaded.theme === "dark");
     }
   }, []);
 
-  // persist + theme + gamification
+  // flush pending writes on unload / tab hide
+  useEffect(() => {
+    const flush = () => {
+      if (pendingState.current) {
+        saveState(pendingState.current);
+        pendingState.current = null;
+        if (saveTimer.current) clearTimeout(saveTimer.current);
+        saveTimer.current = null;
+      }
+    };
+    window.addEventListener("beforeunload", flush);
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "hidden") flush();
+    });
+    return () => window.removeEventListener("beforeunload", flush);
+  }, []);
+
+  // persist (debounced) + theme + gamification
   useEffect(() => {
     if (!hydrated.current) return;
-    saveState(state);
     if (typeof document !== "undefined") {
       document.documentElement.classList.toggle("dark", state.theme === "dark");
     }
@@ -143,14 +181,25 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
     );
     prevProjects.current = state.projects;
     if (fresh.length > 0) {
-      // commit achievements immediately (mutation outside reducer is fine because we re-trigger)
       const next = [...state.achievements, ...fresh];
       const nextState: AppState = { ...state, achievements: next };
-      saveState(nextState);
-      // schedule a state replace via microtask
+      // achievements are important — flush immediately
+      flushSave(nextState);
       queueMicrotask(() =>
         dispatch({ type: "REPLACE_ALL", state: nextState }),
       );
+      fresh.forEach((a, i) => {
+        const def = ACHIEVEMENTS[a.id];
+        setTimeout(() => {
+          toast.success(`🏆 ${def.title}`, {
+            description: `${def.description} · +${def.xp} XP`,
+          });
+          confetti({
+            particleCount: 80,
+            spread: 70,
+            origin: { y: 0.7 },
+          });
+        }, i * 400);
       fresh.forEach((a, i) => {
         const def = ACHIEVEMENTS[a.id];
         setTimeout(() => {
