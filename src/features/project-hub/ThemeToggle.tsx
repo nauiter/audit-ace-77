@@ -10,6 +10,7 @@ export function ThemeToggle() {
       variant="outline"
       size="icon"
       className="rounded-xl"
+      aria-label={isDark ? "Mudar para tema claro" : "Mudar para tema escuro"}
       onClick={() =>
         dispatch({ type: "SET_THEME", theme: isDark ? "light" : "dark" })
       }

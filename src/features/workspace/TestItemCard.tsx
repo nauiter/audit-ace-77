@@ -19,6 +19,7 @@ const STATUSES: { value: "pass" | "fail" | "na"; label: string; cls: string }[] 
 export function TestItemCard({ project, item }: Props) {
   const { dispatch } = useAppState();
   const fileRef = useRef<HTMLInputElement>(null);
+  const noteId = `note-${project.id}-${item.id}`;
   const status = project.results[item.id];
   const note = project.notes[item.id] ?? "";
   const image = project.images[item.id];
@@ -73,10 +74,11 @@ export function TestItemCard({ project, item }: Props) {
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-6 border-t">
         <div className="space-y-3">
-          <label className="text-[9px] font-black text-muted-foreground uppercase tracking-widest ml-1">
+          <label htmlFor={noteId} className="text-[9px] font-black text-muted-foreground uppercase tracking-widest ml-1">
             Observações / Logs
           </label>
           <textarea
+            id={noteId}
             value={note}
             onChange={(e) =>
               dispatch({
@@ -97,8 +99,10 @@ export function TestItemCard({ project, item }: Props) {
           <div className="relative group h-32 flex items-center justify-center border-2 border-dashed rounded-2xl bg-muted/40 overflow-hidden hover:border-primary/40 transition-all">
             {image ? (
               <>
-                <img src={image} alt="evidence" className="w-full h-full object-cover" />
+                <img src={image} alt={`Evidência do caso de teste ${item.id}: ${item.action}`} className="w-full h-full object-cover" />
                 <button
+                  type="button"
+                  aria-label="Remover imagem de evidência"
                   onClick={() =>
                     dispatch({
                       type: "REMOVE_IMAGE",
