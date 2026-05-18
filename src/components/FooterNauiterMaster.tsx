@@ -11,13 +11,13 @@ export function FooterNauiterMaster() {
             href="https://nauitermaster.com/pt"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-foreground transition-colors hover:text-accent inline-block"
+            className="text-white transition-colors hover:text-primary inline-block"
             style={{ fontSize: "clamp(0.85rem, 1vw, 1rem)" }}
           >
             © 2026 <strong>Developer - Nauiter Master</strong> | Todos os direitos reservados
           </a>
           <p
-            className="text-muted-foreground italic"
+            className="text-white/60 italic"
             style={{ fontSize: "clamp(0.75rem, 0.9vw, 0.9rem)" }}
           >
             Sic Mundus Creatus Est
