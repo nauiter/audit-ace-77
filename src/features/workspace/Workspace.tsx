@@ -191,6 +191,7 @@ export function Workspace({ project }: { project: Project }) {
           <ReportGenerator project={project} />
         </main>
       </div>
+      <FooterNauiterMaster />
     </div>
   );
 }
