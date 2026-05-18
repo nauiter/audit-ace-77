@@ -6,6 +6,7 @@ import { TestItemCard } from "./TestItemCard";
 import { ReportGenerator } from "./ReportGenerator";
 import { ThemeToggle } from "@/features/project-hub/ThemeToggle";
 import { TrophyShelf } from "@/features/gamification/TrophyShelf";
+import { FooterNauiterMaster } from "@/components/FooterNauiterMaster";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import {
@@ -190,6 +191,7 @@ export function Workspace({ project }: { project: Project }) {
           <ReportGenerator project={project} />
         </main>
       </div>
+      <FooterNauiterMaster />
     </div>
   );
 }

@@ -14,6 +14,7 @@ import {
 import { Progress } from "@/components/ui/progress";
 import { ThemeToggle } from "./ThemeToggle";
 import { TrophyShelf } from "@/features/gamification/TrophyShelf";
+import { FooterNauiterMaster } from "@/components/FooterNauiterMaster";
 import {
   Plus,
   FolderKanban,
@@ -237,6 +238,7 @@ export function ProjectHub() {
           </div>
         )}
       </main>
+      <FooterNauiterMaster />
     </div>
   );
 }
