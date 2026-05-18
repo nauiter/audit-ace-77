@@ -1,0 +1,9 @@
+# QA Master
+
+> Local-first multi-project dashboard to plan, execute and report software QA audits with gamified progress.
+
+QA Master is a browser-based tool for QA engineers to run structured test protocols across multiple projects. State is stored entirely in the browser (localStorage) — no account or backend required. The app supports JSON import/export and generates markdown reports from audit results.
+
+## Pages
+
+- [Project Hub](/): Create, open, import or export QA audit projects.
