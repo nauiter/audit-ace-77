@@ -238,6 +238,7 @@ export function ProjectHub() {
           </div>
         )}
       </main>
+      <FooterNauiterMaster />
     </div>
   );
 }
