@@ -99,8 +99,10 @@ export function TestItemCard({ project, item }: Props) {
           <div className="relative group h-32 flex items-center justify-center border-2 border-dashed rounded-2xl bg-muted/40 overflow-hidden hover:border-primary/40 transition-all">
             {image ? (
               <>
-                <img src={image} alt="evidence" className="w-full h-full object-cover" />
+                <img src={image} alt={`Evidência do caso de teste ${item.id}: ${item.action}`} className="w-full h-full object-cover" />
                 <button
+                  type="button"
+                  aria-label="Remover imagem de evidência"
                   onClick={() =>
                     dispatch({
                       type: "REMOVE_IMAGE",
