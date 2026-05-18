@@ -194,6 +194,8 @@ export function ProjectHub() {
                       </p>
                     </div>
                     <button
+                      type="button"
+                      aria-label={`Excluir projeto ${p.nome}`}
                       onClick={(e) => {
                         e.stopPropagation();
                         if (confirm(`Excluir "${p.nome}"?`)) {
