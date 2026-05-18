@@ -1,0 +1,49 @@
+export type Status = "pass" | "fail" | "na";
+
+export interface TestItem {
+  id: string;
+  action: string;
+  criteria: string;
+}
+
+export interface TestBlock {
+  id: number;
+  title: string;
+  items: TestItem[];
+}
+
+export interface Project {
+  id: string;
+  nome: string;
+  dataCriacao: string;
+  results: Record<string, Status>;
+  notes: Record<string, string>;
+  images: Record<string, string>;
+}
+
+export type AchievementId =
+  | "first_blood"
+  | "bug_hunter"
+  | "halfway"
+  | "auditor_master";
+
+export interface Achievement {
+  id: AchievementId;
+  unlockedAt: string;
+  projectId?: string;
+}
+
+export interface AchievementDef {
+  id: AchievementId;
+  title: string;
+  description: string;
+  xp: number;
+  icon: string;
+}
+
+export interface AppState {
+  projects: Project[];
+  achievements: Achievement[];
+  xp: number;
+  theme: "dark" | "light";
+}

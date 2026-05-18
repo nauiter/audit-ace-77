@@ -9,6 +9,8 @@ import {
 } from "@tanstack/react-router";
 
 import appCss from "../styles.css?url";
+import { AppStateProvider } from "@/context/AppStateContext";
+import { Toaster } from "@/components/ui/sonner";
 
 function NotFoundComponent() {
   return (
@@ -113,7 +115,10 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <Outlet />
+      <AppStateProvider>
+        <Outlet />
+        <Toaster richColors position="top-right" />
+      </AppStateProvider>
     </QueryClientProvider>
   );
 }
