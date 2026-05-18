@@ -72,7 +72,7 @@ export function ProjectHub() {
           </div>
           <div>
             <h1 className="text-lg font-black leading-tight uppercase tracking-tighter">
-              QA Master
+              QA Master<span className="sr-only"> — Strategic Quality Control</span>
             </h1>
             <p className="text-[10px] text-muted-foreground font-bold uppercase tracking-widest">
               Strategic Quality Control
