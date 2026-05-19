@@ -14,6 +14,7 @@ import {
 import { Progress } from "@/components/ui/progress";
 import { ThemeToggle } from "./ThemeToggle";
 import { TrophyShelf } from "@/features/gamification/TrophyShelf";
+import { StatsPanel } from "./StatsPanel";
 import { FooterNauiterMaster } from "@/components/FooterNauiterMaster";
 import {
   Plus,
@@ -115,6 +116,8 @@ export function ProjectHub() {
       </header>
 
       <main className="flex-1 px-6 md:px-10 py-12 max-w-6xl w-full mx-auto">
+        <StatsPanel />
+
         <div className="flex items-end justify-between mb-10 border-b pb-6">
           <div>
             <span className="text-primary font-black text-[10px] uppercase tracking-[0.3em]">
