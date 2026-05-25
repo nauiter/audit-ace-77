@@ -1,9 +1,12 @@
 export type Status = "pass" | "fail" | "na";
 
+export type Severity = "low" | "medium" | "high" | "critical";
+
 export interface TestItem {
   id: string;
   action: string;
   criteria: string;
+  severity?: Severity;
 }
 
 export interface TestBlock {
