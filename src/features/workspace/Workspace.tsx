@@ -2,10 +2,12 @@ import { useMemo, useState } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useAppState } from "@/context/AppStateContext";
 import { TEST_TEMPLATE } from "@/data/testTemplate";
+import { computeScore } from "@/data/scoring";
 import { TestItemCard } from "./TestItemCard";
 import { ReportGenerator } from "./ReportGenerator";
 import { ThemeToggle } from "@/features/project-hub/ThemeToggle";
 import { TrophyShelf } from "@/features/gamification/TrophyShelf";
+import { ScoreBadge } from "@/components/ScoreBadge";
 import { FooterNauiterMaster } from "@/components/FooterNauiterMaster";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
@@ -82,7 +84,7 @@ export function Workspace({ project }: { project: Project }) {
   const pct = total === 0 ? 0 : Math.round((done / total) * 100);
   const pass = Object.values(project.results).filter((s) => s === "pass").length;
   const fail = Object.values(project.results).filter((s) => s === "fail").length;
-  const rate = pass + fail === 0 ? 0 : Math.round((pass / (pass + fail)) * 100);
+  const scoring = useMemo(() => computeScore(project), [project]);
 
   const blockDone = activeBlock.items.filter((i) => project.results[i.id]).length;
 
@@ -127,6 +129,9 @@ export function Workspace({ project }: { project: Project }) {
         </div>
 
         <div className="flex items-center gap-2">
+          <div className="hidden md:block mr-1">
+            <ScoreBadge score={scoring.score} />
+          </div>
           <div className="text-right hidden md:block mr-2">
             <p className="text-[9px] text-muted-foreground uppercase tracking-[0.2em] font-bold">
               Progresso
@@ -164,8 +169,20 @@ export function Workspace({ project }: { project: Project }) {
             <StatCard label="Total Cases" value={total} />
             <StatCard label="Pass" value={pass} accent="success" />
             <StatCard label="Fail" value={fail} accent="destructive" />
-            <StatCard label="Success Rate" value={`${rate}%`} accent="primary" />
+            <StatCard label="Score Ponderado" value={`${scoring.score}%`} accent="primary" />
           </section>
+
+          <div className="max-w-5xl mx-auto -mt-4 mb-8 glass rounded-3xl p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <div>
+              <p className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">
+                Score Ponderado por Severidade
+              </p>
+              <p className="text-xs text-muted-foreground mt-1">
+                Peso aprovado <span className="font-mono font-bold text-foreground">{scoring.passWeight}</span> de <span className="font-mono font-bold text-foreground">{scoring.totalWeight}</span> respondido · cobertura {scoring.coverage}%
+              </p>
+            </div>
+            <ScoreBadge score={scoring.score} size="lg" showBar />
+          </div>
 
           <section className="max-w-5xl mx-auto space-y-8">
             <div className="flex items-end justify-between border-b pb-6">

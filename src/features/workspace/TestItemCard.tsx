@@ -2,6 +2,7 @@ import { useRef } from "react";
 import { useAppState } from "@/context/AppStateContext";
 import type { Project, TestItem } from "@/data/types";
 import { readImageAsDataUrl } from "@/data/storage";
+import { SeverityBadge } from "@/components/SeverityBadge";
 import { Camera, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 
@@ -39,13 +40,14 @@ export function TestItemCard({ project, item }: Props) {
     <div className="item-card p-8 rounded-[2rem] space-y-6">
       <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-6">
         <div className="flex-1">
-          <div className="flex items-center gap-4 mb-2">
+          <div className="flex items-center gap-3 mb-2 flex-wrap">
             <span className="text-[9px] font-black text-primary bg-primary/10 px-3 py-1 rounded-full tracking-widest uppercase">
               {item.id}
             </span>
             <h4 className="font-black text-xl tracking-tight italic uppercase">
               {item.action}
             </h4>
+            <SeverityBadge severity={item.severity ?? "medium"} />
           </div>
           <p className="text-sm text-muted-foreground font-medium leading-relaxed">
             {item.criteria}
