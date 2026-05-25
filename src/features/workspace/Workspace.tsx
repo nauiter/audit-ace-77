@@ -84,7 +84,7 @@ export function Workspace({ project }: { project: Project }) {
   const pct = total === 0 ? 0 : Math.round((done / total) * 100);
   const pass = Object.values(project.results).filter((s) => s === "pass").length;
   const fail = Object.values(project.results).filter((s) => s === "fail").length;
-  const rate = pass + fail === 0 ? 0 : Math.round((pass / (pass + fail)) * 100);
+  const scoring = useMemo(() => computeScore(project), [project]);
 
   const blockDone = activeBlock.items.filter((i) => project.results[i.id]).length;
 
@@ -129,6 +129,9 @@ export function Workspace({ project }: { project: Project }) {
         </div>
 
         <div className="flex items-center gap-2">
+          <div className="hidden md:block mr-1">
+            <ScoreBadge score={scoring.score} />
+          </div>
           <div className="text-right hidden md:block mr-2">
             <p className="text-[9px] text-muted-foreground uppercase tracking-[0.2em] font-bold">
               Progresso
