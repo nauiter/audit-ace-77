@@ -169,8 +169,20 @@ export function Workspace({ project }: { project: Project }) {
             <StatCard label="Total Cases" value={total} />
             <StatCard label="Pass" value={pass} accent="success" />
             <StatCard label="Fail" value={fail} accent="destructive" />
-            <StatCard label="Success Rate" value={`${rate}%`} accent="primary" />
+            <StatCard label="Score Ponderado" value={`${scoring.score}%`} accent="primary" />
           </section>
+
+          <div className="max-w-5xl mx-auto -mt-4 mb-8 glass rounded-3xl p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <div>
+              <p className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">
+                Score Ponderado por Severidade
+              </p>
+              <p className="text-xs text-muted-foreground mt-1">
+                Peso aprovado <span className="font-mono font-bold text-foreground">{scoring.passWeight}</span> de <span className="font-mono font-bold text-foreground">{scoring.totalWeight}</span> respondido · cobertura {scoring.coverage}%
+              </p>
+            </div>
+            <ScoreBadge score={scoring.score} size="lg" showBar />
+          </div>
 
           <section className="max-w-5xl mx-auto space-y-8">
             <div className="flex items-end justify-between border-b pb-6">
