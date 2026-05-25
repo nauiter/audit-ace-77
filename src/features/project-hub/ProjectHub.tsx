@@ -26,6 +26,8 @@ import {
   ArrowRight,
 } from "lucide-react";
 import { totalItems } from "@/data/testTemplate";
+import { computeScore } from "@/data/scoring";
+import { ScoreBadge } from "@/components/ScoreBadge";
 import {
   downloadJson,
   readJsonFile,
@@ -181,6 +183,7 @@ export function ProjectHub() {
               const pct = total === 0 ? 0 : Math.round((done / total) * 100);
               const pass = Object.values(p.results).filter((s) => s === "pass").length;
               const fail = Object.values(p.results).filter((s) => s === "fail").length;
+              const scoring = computeScore(p);
               return (
                 <div
                   key={p.id}
@@ -213,7 +216,13 @@ export function ProjectHub() {
                     </button>
                   </div>
 
-                  <div className="space-y-2">
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">
+                        Score
+                      </span>
+                      <ScoreBadge score={scoring.score} size="sm" />
+                    </div>
                     <div className="flex items-center justify-between text-[10px] font-black uppercase tracking-widest">
                       <span className="text-muted-foreground">Progresso</span>
                       <span className="font-mono">{pct}%</span>
