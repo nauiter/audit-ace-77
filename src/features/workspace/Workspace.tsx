@@ -2,12 +2,13 @@ import { useMemo, useState } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useAppState } from "@/context/AppStateContext";
 import { TEST_TEMPLATE } from "@/data/testTemplate";
-import { computeScore } from "@/data/scoring";
+import { computeScore, computeMaturity } from "@/data/scoring";
 import { TestItemCard } from "./TestItemCard";
 import { ReportGenerator } from "./ReportGenerator";
 import { ThemeToggle } from "@/features/project-hub/ThemeToggle";
 import { TrophyShelf } from "@/features/gamification/TrophyShelf";
 import { ScoreBadge } from "@/components/ScoreBadge";
+import { MaturityBadge } from "@/components/MaturityBadge";
 import { FooterNauiterMaster } from "@/components/FooterNauiterMaster";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
@@ -85,6 +86,7 @@ export function Workspace({ project }: { project: Project }) {
   const pass = Object.values(project.results).filter((s) => s === "pass").length;
   const fail = Object.values(project.results).filter((s) => s === "fail").length;
   const scoring = useMemo(() => computeScore(project), [project]);
+  const maturity = useMemo(() => computeMaturity(project), [project]);
 
   const blockDone = activeBlock.items.filter((i) => project.results[i.id]).length;
 
@@ -172,16 +174,29 @@ export function Workspace({ project }: { project: Project }) {
             <StatCard label="Score Ponderado" value={`${scoring.score}%`} accent="primary" />
           </section>
 
-          <div className="max-w-5xl mx-auto -mt-4 mb-8 glass rounded-3xl p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-            <div>
-              <p className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">
-                Score Ponderado por Severidade
-              </p>
-              <p className="text-xs text-muted-foreground mt-1">
-                Peso aprovado <span className="font-mono font-bold text-foreground">{scoring.passWeight}</span> de <span className="font-mono font-bold text-foreground">{scoring.totalWeight}</span> respondido · cobertura {scoring.coverage}%
-              </p>
+          <div className="max-w-5xl mx-auto -mt-4 mb-8 glass rounded-3xl p-6 flex flex-col gap-5">
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+              <div>
+                <p className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">
+                  Score Ponderado por Severidade
+                </p>
+                <p className="text-xs text-muted-foreground mt-1">
+                  Peso aprovado <span className="font-mono font-bold text-foreground">{scoring.passWeight}</span> de <span className="font-mono font-bold text-foreground">{scoring.totalWeight}</span> respondido · cobertura {scoring.coverage}%
+                </p>
+              </div>
+              <ScoreBadge score={scoring.score} size="lg" showBar />
             </div>
-            <ScoreBadge score={scoring.score} size="lg" showBar />
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pt-5 border-t">
+              <div className="flex-1">
+                <p className="text-[10px] font-black uppercase tracking-widest text-muted-foreground mb-2">
+                  Nível de Maturidade
+                </p>
+                <p className="text-xs text-muted-foreground leading-relaxed max-w-md">
+                  {maturity.description}
+                </p>
+              </div>
+              <MaturityBadge maturity={maturity} size="lg" />
+            </div>
           </div>
 
           <section className="max-w-5xl mx-auto space-y-8">
