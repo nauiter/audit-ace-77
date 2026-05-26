@@ -3,7 +3,7 @@ import { useAppState } from "@/context/AppStateContext";
 import type { Project, TestItem } from "@/data/types";
 import { readImageAsDataUrl } from "@/data/storage";
 import { SeverityBadge } from "@/components/SeverityBadge";
-import { Camera, Trash2 } from "lucide-react";
+import { Camera, Trash2, Lightbulb } from "lucide-react";
 import { toast } from "sonner";
 
 interface Props {
@@ -52,6 +52,19 @@ export function TestItemCard({ project, item }: Props) {
           <p className="text-sm text-muted-foreground font-medium leading-relaxed">
             {item.criteria}
           </p>
+          {status === "fail" && item.recommendation && (
+            <div className="mt-4 flex gap-3 p-4 rounded-2xl bg-destructive/5 border border-destructive/20">
+              <Lightbulb className="w-4 h-4 text-destructive shrink-0 mt-0.5" />
+              <div>
+                <p className="text-[9px] font-black uppercase tracking-widest text-destructive mb-1">
+                  Recomendação
+                </p>
+                <p className="text-xs text-foreground/80 leading-relaxed">
+                  {item.recommendation}
+                </p>
+              </div>
+            </div>
+          )}
         </div>
         <div className="flex bg-muted p-1.5 rounded-2xl border self-start">
           {STATUSES.map((s) => (

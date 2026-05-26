@@ -7,6 +7,7 @@ export interface TestItem {
   action: string;
   criteria: string;
   severity?: Severity;
+  recommendation?: string;
 }
 
 export interface TestBlock {
