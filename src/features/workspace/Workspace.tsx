@@ -6,6 +6,7 @@ import { computeScore, computeMaturity } from "@/data/scoring";
 import { TestItemCard } from "./TestItemCard";
 import { ReportGenerator } from "./ReportGenerator";
 import { ScoreVisuals } from "./ScoreVisuals";
+import { ProblemHeatmap } from "./ProblemHeatmap";
 import { ThemeToggle } from "@/features/project-hub/ThemeToggle";
 import { TrophyShelf } from "@/features/gamification/TrophyShelf";
 import { ScoreBadge } from "@/components/ScoreBadge";
@@ -197,6 +198,10 @@ export function Workspace({ project }: { project: Project }) {
               <MaturityBadge maturity={maturity} size="lg" />
             </div>
           </div>
+
+          <ProblemHeatmap project={project} />
+
+
 
           <section className="max-w-5xl mx-auto space-y-8">
             <div className="flex items-end justify-between border-b pb-6">
