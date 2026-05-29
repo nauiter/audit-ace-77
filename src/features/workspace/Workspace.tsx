@@ -199,6 +199,10 @@ export function Workspace({ project }: { project: Project }) {
             </div>
           </div>
 
+          <ProblemHeatmap project={project} />
+
+
+
           <section className="max-w-5xl mx-auto space-y-8">
             <div className="flex items-end justify-between border-b pb-6">
               <div>
