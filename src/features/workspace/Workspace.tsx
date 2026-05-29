@@ -175,17 +175,15 @@ export function Workspace({ project }: { project: Project }) {
           </section>
 
           <div className="max-w-5xl mx-auto -mt-4 mb-8 glass rounded-3xl p-6 flex flex-col gap-5">
-            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-              <div>
-                <p className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">
-                  Score Ponderado por Severidade
-                </p>
-                <p className="text-xs text-muted-foreground mt-1">
-                  Peso aprovado <span className="font-mono font-bold text-foreground">{scoring.passWeight}</span> de <span className="font-mono font-bold text-foreground">{scoring.totalWeight}</span> respondido · cobertura {scoring.coverage}%
-                </p>
-              </div>
-              <ScoreBadge score={scoring.score} size="lg" showBar />
+            <div>
+              <p className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">
+                Score Ponderado por Severidade
+              </p>
+              <p className="text-xs text-muted-foreground mt-1">
+                Peso aprovado <span className="font-mono font-bold text-foreground">{scoring.passWeight}</span> de <span className="font-mono font-bold text-foreground">{scoring.totalWeight}</span> respondido · cobertura {scoring.coverage}%
+              </p>
             </div>
+            <ScoreVisuals project={project} score={scoring.score} />
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pt-5 border-t">
               <div className="flex-1">
                 <p className="text-[10px] font-black uppercase tracking-widest text-muted-foreground mb-2">
