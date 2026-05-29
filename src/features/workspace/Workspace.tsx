@@ -6,6 +6,7 @@ import { computeScore, computeMaturity } from "@/data/scoring";
 import { TestItemCard } from "./TestItemCard";
 import { ReportGenerator } from "./ReportGenerator";
 import { ScoreVisuals } from "./ScoreVisuals";
+import { ProblemHeatmap } from "./ProblemHeatmap";
 import { ThemeToggle } from "@/features/project-hub/ThemeToggle";
 import { TrophyShelf } from "@/features/gamification/TrophyShelf";
 import { ScoreBadge } from "@/components/ScoreBadge";
