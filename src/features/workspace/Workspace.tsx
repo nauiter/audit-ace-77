@@ -8,6 +8,7 @@ import { ReportGenerator } from "./ReportGenerator";
 import { ScoreVisuals } from "./ScoreVisuals";
 import { ProblemHeatmap } from "./ProblemHeatmap";
 import { WorkstreamRadar } from "./WorkstreamRadar";
+import { RegressionTimeline } from "./RegressionTimeline";
 import { ThemeToggle } from "@/features/project-hub/ThemeToggle";
 import { TrophyShelf } from "@/features/gamification/TrophyShelf";
 import { ScoreBadge } from "@/components/ScoreBadge";
@@ -203,6 +204,10 @@ export function Workspace({ project }: { project: Project }) {
           <ProblemHeatmap project={project} />
 
           <WorkstreamRadar project={project} />
+
+          <RegressionTimeline project={project} />
+
+
 
 
 

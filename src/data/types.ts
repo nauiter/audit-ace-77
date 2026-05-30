@@ -16,6 +16,12 @@ export interface TestBlock {
   items: TestItem[];
 }
 
+export interface Snapshot {
+  date: string; // ISO
+  score: number; // 0-100 weighted
+  coverage: number; // 0-100
+}
+
 export interface Project {
   id: string;
   nome: string;
@@ -23,6 +29,7 @@ export interface Project {
   results: Record<string, Status>;
   notes: Record<string, string>;
   images: Record<string, string>;
+  snapshots?: Snapshot[];
 }
 
 export type AchievementId =
