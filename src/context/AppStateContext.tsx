@@ -99,6 +99,15 @@ function reducer(state: AppState, action: Action): AppState {
           return { ...p, images: next };
         }),
       };
+    case "SAVE_SNAPSHOT":
+      return {
+        ...state,
+        projects: state.projects.map((p) =>
+          p.id === action.projectId
+            ? { ...p, snapshots: [...(p.snapshots ?? []), action.snapshot] }
+            : p,
+        ),
+      };
     default:
       return state;
   }
