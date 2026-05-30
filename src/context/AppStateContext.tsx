@@ -10,7 +10,7 @@ import {
 } from "react";
 import { toast } from "sonner";
 import confetti from "canvas-confetti";
-import type { AppState, Project, Status } from "@/data/types";
+import type { AppState, Project, Snapshot, Status } from "@/data/types";
 import { defaultState, loadState, saveState } from "@/data/storage";
 import { TEST_TEMPLATE } from "@/data/testTemplate";
 import {
@@ -28,6 +28,7 @@ type Action =
   | { type: "SET_NOTE"; projectId: string; itemId: string; note: string }
   | { type: "SET_IMAGE"; projectId: string; itemId: string; image: string }
   | { type: "REMOVE_IMAGE"; projectId: string; itemId: string }
+  | { type: "SAVE_SNAPSHOT"; projectId: string; snapshot: Snapshot }
   | { type: "REPLACE_ALL"; state: AppState }
   | { type: "RESET" };
 
