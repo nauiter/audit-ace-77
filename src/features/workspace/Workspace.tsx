@@ -205,6 +205,10 @@ export function Workspace({ project }: { project: Project }) {
 
           <WorkstreamRadar project={project} />
 
+          <RegressionTimeline project={project} />
+
+
+
 
 
           <section className="max-w-5xl mx-auto space-y-8">
