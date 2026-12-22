@@ -14,7 +14,7 @@ export function FooterNauiterMaster() {
             className="text-white transition-colors hover:text-primary inline-block"
             style={{ fontSize: "clamp(0.85rem, 1vw, 1rem)" }}
           >
-            © 2026 <strong>Developer - Nauiter Master</strong> | Todos os direitos reservados
+            © 2026 <strong>Developer - Nauiter Master</strong>
           </a>
           <p
             className="text-white/60 italic"
