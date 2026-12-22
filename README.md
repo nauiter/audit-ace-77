@@ -71,3 +71,5 @@ Docs: [data model, screens, gamification and roadmap](docs/TECHNICAL.md).
 Released under the [MIT License](LICENSE).
 
 © Nauiter Master
+
+*Sic Mundus Creatus Est*
