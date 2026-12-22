@@ -45,8 +45,6 @@ bun install
 bun run dev
 ```
 
-If the install fails on `canvas-confetti`, two entries in `bun.lock` point to a private Lovable registry. Change them locally to `https://registry.npmjs.org/`.
-
 | Command | What it does |
 |---|---|
 | `bun run build` | Production build |
@@ -70,8 +68,6 @@ Docs: [data model, screens, gamification and roadmap](docs/TECHNICAL.md).
 
 ## License
 
-Copyright © 2025-2026 Nauiter Master. All rights reserved.
-
-This software is proprietary and confidential. Unauthorized use, copying, modification or distribution is strictly prohibited.
+Released under the [MIT License](LICENSE).
 
 © Nauiter Master

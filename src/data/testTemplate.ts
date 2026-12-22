@@ -29,7 +29,7 @@ export const TEST_TEMPLATE: TestBlock[] = [
       {
         id: "1.2.1",
         action: "Proteção Admin",
-        criteria: "Acesso a /fimo_admin sem role bloqueado",
+        criteria: "Acesso à rota administrativa sem role bloqueado",
         severity: "critical",
         recommendation: "Verifique role no servidor — nunca apenas no client. Use middleware/guard com checagem de RLS no Supabase.",
       },
