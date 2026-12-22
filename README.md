@@ -1,194 +1,77 @@
 # QA Master
 
-> Quality is not an accident, it's an audit. 🧪
+Browser-based quality audit tool for web projects, with weighted scoring and ready-to-share reports.
 
-Local-first software quality audit platform with gamification and report generation.
+**PT-BR:** Ferramenta de auditoria de qualidade para projetos web, que roda no navegador e gera relatórios.
 
-## About
+> "Quality is not an accident, it's an audit."
 
-QA Master is a browser-based tool for QA engineers to run structured test protocols across multiple projects. No account, no backend: all state is stored locally via `localStorage`, with JSON export/import support and Markdown report generation.
+**Live app:** [audit-ace-77.lovable.app](https://audit-ace-77.lovable.app)
 
-## Key Features
+![Audit workspace of QA Master with sample data](docs/readme-preview.jpg)
 
-| Feature | Description |
-|---|---|
-| 📁 Project Hub | Create and manage multiple audit projects |
-| 🧪 QA Workspace | Run tests with Pass / Fail / N/A status |
-| 📝 Notes & Evidence | Text notes and image upload per item |
-| 📊 Stats Dashboard | KPIs, per-project comparison chart and global distribution |
-| 📄 Report Generator | Markdown export with tables and per-block summary |
-| 🎮 Gamification | XP, achievements and a trophy shelf with canvas-confetti |
-| 🌙 Dark/Light Theme | Theme toggle persisted locally |
-| 💾 JSON Export/Import | Full state backup and restore |
+## Overview
 
-## 🚀 Tech Stack
+- **Problem:** quality checks live in loose spreadsheets, with no priority and no history.
+- **Solution:** one structured protocol per project, from the first test to the executive report, with no account and no backend.
+- **Role of AI:** a dedicated AI Readiness workstream checks if a site can be read and cited by AI engines. The app itself does not call any AI.
 
-### Frontend
+## Features
 
-| Technology | Version | Use |
-|---|---|---|
-| React | 19.x | UI library |
-| TypeScript | 5.x | Type safety |
-| Vite | 7.x | Build tool |
-| TanStack Start | 1.x | SSR framework + file-based router |
-| TanStack Query | 5.x | Server state |
-| Tailwind CSS | 4.x | Styling |
-| shadcn/ui | latest | Component library |
-| Radix UI | latest | Accessible primitives |
-| Recharts | 2.x | Charts and visualizations |
-| Lucide React | latest | Icons |
-| Sonner | 2.x | Toast notifications |
-| canvas-confetti | 1.x | Achievement animations |
+- **Audit protocol:** 46 checks in 9 workstreams, including security, performance, SEO, accessibility and LGPD (Brazil's data protection law).
+- **Weighted score:** each check counts by severity and leads to a maturity level.
+- **Visual analysis:** radar, problem heatmap and regression timeline.
+- **Action plan and report:** prioritized fixes and an executive report in Markdown.
+- **Notes and evidence:** text and images attached to each check.
+- **Local-first data:** everything stays in the browser, with JSON export and import.
 
-### Deploy & Infra
+The interface is in Brazilian Portuguese.
 
-| Service | Use |
-|---|---|
-| Cloudflare Workers | Deploy (via `@cloudflare/vite-plugin`) |
-| localStorage | Local persistence (no backend) |
+## Tech Stack
 
-## 📄 Project Structure
+- **Core:** React 19, TypeScript, TanStack Start, Vite
+- **Interface:** Tailwind CSS, shadcn/ui, Recharts
+- **Storage:** browser localStorage
+- **Platform:** Lovable, with a Cloudflare Workers build
 
-```
-src/
-├── routes/
-│   ├── __root.tsx               Shell + global providers
-│   ├── index.tsx                Project Hub (/)
-│   └── projects.$projectId.tsx  QA Workspace (/projects/:id)
-├── context/
-│   └── AppStateContext.tsx      Global state via useReducer + localStorage
-├── data/
-│   ├── storage.ts               DAL — the only layer that touches localStorage
-│   ├── testTemplate.ts          Default template of test blocks and items
-│   └── types.ts                 Project, TestItem, Achievement, AppState
-├── features/
-│   ├── project-hub/
-│   │   ├── ProjectHub.tsx       Home screen with listing and actions
-│   │   ├── StatsPanel.tsx       Aggregated stats dashboard
-│   │   └── ThemeToggle.tsx      Dark/light toggle button
-│   ├── workspace/
-│   │   ├── Workspace.tsx        Workspace shell with sidebar and stats
-│   │   ├── TestItemCard.tsx     Item card with radios, notes and image
-│   │   └── ReportGenerator.tsx  Markdown report generator
-│   └── gamification/
-│       ├── GamificationEngine.ts Pure achievement-unlock rules
-│       └── TrophyShelf.tsx       Sheet with achievements and total XP
-└── components/ui/                shadcn/ui components
-```
+## Getting Started
 
-## Data Model
+Requires [Bun](https://bun.sh).
 
-```ts
-type Status = "pass" | "fail" | "na";
-
-interface Project {
-  id: string;
-  nome: string;
-  dataCriacao: string;              // ISO
-  results: Record<string, Status>;
-  notes:   Record<string, string>;
-  images:  Record<string, string>;  // base64
-}
-
-interface Achievement {
-  id: "first_blood" | "bug_hunter" | "halfway" | "auditor_master";
-  unlockedAt: string;
-  projectId?: string;
-}
-
-interface AppState {
-  projects:     Project[];
-  achievements: Achievement[];
-  xp:           number;
-  theme:        "dark" | "light";
-}
-```
-
-Single `localStorage` key: `qa_master_v1`. Every mutation goes through `storage.ts`, the only layer that knows about storage, which makes a future API swap easier.
-
-## Screen Flow
-
-### `/` — Project Hub
-
-Grid of projects with name, creation date, progress bar and pass/fail count. Stats dashboard with KPIs and charts. Actions: create, open, export JSON and delete project. Full backup import via JSON.
-
-### `/projects/:id` — QA Workspace
-
-Header with the project's global progress. Workstream sidebar with per-block counts (becomes a Sheet on mobile). Stats row: Total Cases / Pass / Fail / Success Rate. Test cards with radios (Pass/Fail/NA), a notes field and image upload. Markdown report generator with a copy button.
-
-## Gamification
-
-`GamificationEngine.evaluate(prevProjects, nextProjects, achievements)` returns newly unlocked achievements. The provider watches state changes via `useEffect` on the reducer and fires toasts + confetti on unlock.
-
-| Achievement | Condition | XP |
-|---|---|---|
-| First Blood | First item evaluated in any project | +50 |
-| Bug Hunter | 5 failures with a documented note in the same project | +150 |
-| Halfway There | Reached 50% progress on a project | +100 |
-| Auditor Master | 100% completion on a project | +500 |
-
-## 🛠️ Installation & Local Development
-
-```
-# Clone the repository
+```bash
 git clone https://github.com/nauiter/audit-ace-77.git
 cd audit-ace-77
-
-# Install dependencies
 bun install
-
-# Start the development server
 bun run dev
 ```
 
-### Available Scripts
+If the install fails on `canvas-confetti`, two entries in `bun.lock` point to a private Lovable registry. Change them locally to `https://registry.npmjs.org/`.
 
-| Command | Description |
+| Command | What it does |
 |---|---|
-| `bun run dev` | Starts the development server |
 | `bun run build` | Production build |
-| `bun run preview` | Preview the production build |
+| `bun run preview` | Serves the production build locally |
 | `bun run lint` | Runs ESLint |
 | `bun run format` | Formats with Prettier |
 
-## 🎨 Design System
+## Project Structure
 
-Semantic tokens in `src/styles.css` using the `oklch` color scale:
+```
+src/
+  components/   Shared UI
+  context/      Global state
+  data/         Storage layer, types and test template
+  features/     Project hub, workspace and gamification
+  routes/       Application routes
+docs/           Technical reference
+```
 
-| Token | Use |
-|---|---|
-| `--primary` | Blue/indigo — actions and highlights |
-| `--success` | Green — Pass status |
-| `--destructive` | Red — Fail status |
-| `--muted` | Gray — backgrounds and secondary text |
-
-Custom utility classes:
-- `.glass` — card with backdrop-blur and opacity
-- `.item-card` — card with an elevated border on hover
-
-Typography: tight uppercase, widest tracking, font-black — premium editorial style.
-
-## Security & Privacy
-
-| Aspect | Implementation |
-|---|---|
-| Zero Backend | No data sent to external servers |
-| Local-first | 100% of the data lives in the user's localStorage |
-| Export/Import | User controls their own backups |
-| No Authentication | No account or credentials required |
-
-## Roadmap
-
-- [ ] User-configurable checklist templates
-- [ ] Project search and filtering in the Hub
-- [ ] PDF report export
-- [ ] Support for multiple templates per project
-- [ ] Optional API sync
+Docs: [data model, screens, gamification and roadmap](docs/TECHNICAL.md).
 
 ## License
 
-Copyright © 2025-2026 Nauiter Master. All Rights Reserved.
+Copyright © 2025-2026 Nauiter Master. All rights reserved.
 
 This software is proprietary and confidential. Unauthorized use, copying, modification or distribution is strictly prohibited.
 
-QA Master — Quality is not an accident, it's an audit. 🧪
+© Nauiter Master
